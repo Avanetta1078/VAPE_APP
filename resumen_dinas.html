@@ -44,11 +44,13 @@ body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui
 .preview-frame{background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 24px rgba(0,0,0,.4);position:relative}
 .excel-header-bar{background:var(--excel-header);color:#fff;padding:10px 16px;font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:600;font-size:13px;letter-spacing:.03em;display:flex;justify-content:space-between;align-items:center}
 .excel-header-bar .badge{background:rgba(255,255,255,.15);padding:3px 10px;border-radius:4px;font-size:11px;font-weight:500}
-.table-scroll{overflow-x:scroll;max-height:calc(100vh - 260px);overflow-y:auto;position:relative;margin-bottom:4px}
-.table-scroll::-webkit-scrollbar{height:14px}
-.table-scroll::-webkit-scrollbar-track{background:#e8e8e8;border-radius:4px}
-.table-scroll::-webkit-scrollbar-thumb{background:#999;border-radius:4px;border:2px solid #e8e8e8}
-.table-scroll::-webkit-scrollbar-thumb:hover{background:#666}
+.table-scroll{overflow-x:hidden;max-height:calc(100vh - 260px);overflow-y:auto;position:relative}
+.table-hscroll{overflow-x:auto;width:100%;position:sticky;bottom:0;z-index:3;background:#f5f5f5;border-top:1px solid #ddd;scrollbar-color:#999 #e8e8e8}
+.table-hscroll::-webkit-scrollbar{height:14px}
+.table-hscroll::-webkit-scrollbar-track{background:#e8e8e8}
+.table-hscroll::-webkit-scrollbar-thumb{background:#999;border-radius:4px;border:2px solid #e8e8e8}
+.table-hscroll::-webkit-scrollbar-thumb:hover{background:#666}
+.table-hscroll-inner{height:1px}
 .excel-table{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;font-size:11px;font-family:Calibri,'IBM Plex Sans',sans-serif}
 .excel-table thead{position:sticky;top:0;z-index:4}
 .excel-table th{background:#d9e8f0;border:1px solid #bbb;padding:7px 6px;text-align:center;font-weight:600;color:#1a1a1a;white-space:nowrap;font-size:10px}
@@ -146,6 +148,7 @@ body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui
       <span id="excelTitle">Resumen Dinamometría</span>
       <span class="badge">PREVIEW</span>
     </div>
+    <div class="table-hscroll" id="hScroll"><div class="table-hscroll-inner" id="hScrollInner"></div></div>
     <div class="table-scroll" id="tableScroll"></div>
     <div class="excel-footer" id="excelFooter"></div>
     <div class="loading-overlay" id="loadingOverlay" hidden>
@@ -459,6 +462,19 @@ function renderTable(){
 
   document.getElementById('previewWrapper').hidden=false;
   document.getElementById('actionBar').hidden=false;
+  syncHScroll();
+}
+
+function syncHScroll(){
+  const ts = document.getElementById('tableScroll');
+  const hs = document.getElementById('hScroll');
+  const inner = document.getElementById('hScrollInner');
+  const tbl = ts.querySelector('table');
+  if(!tbl) return;
+  inner.style.width = tbl.scrollWidth + 'px';
+  let syncing = false;
+  hs.onscroll = ()=>{ if(!syncing){ syncing=true; ts.scrollLeft=hs.scrollLeft; syncing=false; }};
+  ts.onscroll = ()=>{ if(!syncing){ syncing=true; hs.scrollLeft=ts.scrollLeft; syncing=false; }};
 }
 
 // ─── ZOOM ───
