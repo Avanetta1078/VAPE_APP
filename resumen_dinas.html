@@ -19,7 +19,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;min-height:100vh}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;min-height:100vh;padding-bottom:72px}
 
 .topbar{background:linear-gradient(180deg,var(--panel-2),var(--panel));border-bottom:1px solid var(--border);padding:16px 24px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:10}
 .topbar-brand{font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(135deg,var(--navy-glow),var(--rust-glow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap}
@@ -44,22 +44,39 @@ body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui
 .preview-frame{background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 24px rgba(0,0,0,.4);position:relative}
 .excel-header-bar{background:var(--excel-header);color:#fff;padding:10px 16px;font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:600;font-size:13px;letter-spacing:.03em;display:flex;justify-content:space-between;align-items:center}
 .excel-header-bar .badge{background:rgba(255,255,255,.15);padding:3px 10px;border-radius:4px;font-size:11px;font-weight:500}
-.table-scroll{overflow-x:auto;max-height:560px;overflow-y:auto}
-.excel-table{width:max-content;min-width:100%;border-collapse:collapse;font-size:11px;font-family:Calibri,'IBM Plex Sans',sans-serif}
-.excel-table thead{position:sticky;top:0;z-index:2}
+.table-scroll{overflow-x:auto;max-height:560px;overflow-y:auto;position:relative}
+.excel-table{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;font-size:11px;font-family:Calibri,'IBM Plex Sans',sans-serif}
+.excel-table thead{position:sticky;top:0;z-index:4}
 .excel-table th{background:#d9e8f0;border:1px solid #bbb;padding:7px 6px;text-align:center;font-weight:600;color:#1a1a1a;white-space:nowrap;font-size:10px}
 .excel-table td{border:1px solid #ccc;padding:5px 6px;text-align:center;color:#222;white-space:nowrap;font-variant-numeric:tabular-nums}
-.excel-table tbody tr:nth-child(even){background:#f0f6f8}
-.excel-table tbody tr:hover{background:#e3eef5}
-.excel-table .col-card{background:#f5f5f5;padding:4px;min-width:190px}
+.excel-table tbody tr:nth-child(even) td{background:#f0f6f8}
+.excel-table tbody tr:hover td{background:#e3eef5}
+
+/* Sticky columns: Pozo (col 1) and Fecha (col 2) */
+.excel-table th.sticky-1,.excel-table td.sticky-1{position:sticky;left:0;z-index:3;min-width:100px}
+.excel-table th.sticky-2,.excel-table td.sticky-2{position:sticky;left:100px;z-index:3;min-width:90px;border-left:none}
+.excel-table thead th.sticky-1,.excel-table thead th.sticky-2{z-index:5}
+.excel-table td.sticky-1{background:#fff;border-right:2px solid #aaa}
+.excel-table td.sticky-2{background:#fff;border-right:2px solid #ccc}
+.excel-table tbody tr:nth-child(even) td.sticky-1,
+.excel-table tbody tr:nth-child(even) td.sticky-2{background:#f0f6f8}
+.excel-table tbody tr:hover td.sticky-1,
+.excel-table tbody tr:hover td.sticky-2{background:#e3eef5}
+
+.excel-table .col-card{background:#f5f5f5;padding:4px;min-width:190px;position:relative}
 .excel-table .col-card.missing{background:#fff3f0}
+.card-cell{position:relative;display:inline-block}
 .card-mini{display:block;margin:0 auto;max-height:60px}
+.card-zoom-btn{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:4px;background:rgba(0,0,0,.55);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s}
+.card-cell:hover .card-zoom-btn{opacity:1}
+.card-zoom-btn svg{pointer-events:none}
 .card-missing-btn{display:flex;align-items:center;justify-content:center;gap:4px;color:#c8492c;font-size:10px;font-weight:600;cursor:pointer;padding:6px;border-radius:4px;border:1px dashed #c8492c;min-height:50px;background:rgba(200,73,44,.05)}
 .card-missing-btn:hover{background:rgba(200,73,44,.1)}
 .excel-footer{background:#f5f5f5;padding:8px 16px;font-size:11px;color:#666;border-top:1px solid #ddd;display:flex;flex-wrap:wrap;gap:6px}
 .excel-footer strong{color:#333}
 
-.action-bar{padding:16px 24px 24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+/* Sticky bottom action bar */
+.action-bar{position:fixed;bottom:0;left:0;right:0;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;background:linear-gradient(180deg,var(--panel-2),var(--panel));border-top:1px solid var(--border);z-index:10;box-shadow:0 -4px 16px rgba(0,0,0,.4)}
 .btn{font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:10px 24px;border-radius:6px;border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .15s;background:transparent;color:var(--ink-dim)}
 .btn:hover{background:var(--panel);color:var(--ink)}
 .btn-primary{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -76,6 +93,11 @@ body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui
 .modal-box p{font-size:13px;color:var(--ink-dim);margin-bottom:16px}
 .modal-box .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
 
+/* Zoom modal for card */
+.zoom-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:200;cursor:zoom-out}
+.zoom-overlay img{max-width:92vw;max-height:88vh;border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,.6)}
+.zoom-label{position:fixed;top:16px;left:50%;transform:translateX(-50%);color:#fff;font-family:'IBM Plex Sans Condensed',sans-serif;font-size:14px;font-weight:600;background:rgba(0,0,0,.6);padding:6px 16px;border-radius:6px;z-index:201}
+
 .status-msg{padding:8px 24px;font-size:13px;color:var(--ink-dim);font-style:italic}
 .status-msg.error{color:var(--rust-glow)}
 
@@ -84,7 +106,7 @@ body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui
   .controls{padding:16px}
   .preview-wrapper{padding:0 8px 16px}
   .stats-bar{padding:0 16px 12px}
-  .action-bar{padding:12px 16px 20px}
+  .action-bar{padding:12px 16px}
 }
 </style>
 </head>
@@ -117,7 +139,7 @@ body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui
 <div class="preview-wrapper" id="previewWrapper" hidden>
   <div class="preview-frame">
     <div class="excel-header-bar">
-      <span id="excelTitle">Resumen Dinamometra</span>
+      <span id="excelTitle">Resumen Dinamometría</span>
       <span class="badge">PREVIEW</span>
     </div>
     <div class="table-scroll" id="tableScroll"></div>
@@ -152,34 +174,39 @@ body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui
   </div>
 </div>
 
+<div class="zoom-overlay" id="zoomOverlay" hidden onclick="closeZoom()">
+  <div class="zoom-label" id="zoomLabel"></div>
+  <img id="zoomImg" src="" alt="Carta ampliada">
+</div>
+
 <script>
 const SUPA_URL = 'https://fkfrhboiugnfmrfsbvjm.supabase.co';
 const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZrZnJoYm9pdWduZm1yZnNidmptIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU4NjYwMjAsImV4cCI6MjEwMTQ0MjAyMH0.CIOj3J6QzYS3toUXATIS5yUN5U03alrfNKEj1aAPlxo';
 const sb = window.supabase.createClient(SUPA_URL, SUPA_KEY);
 
 const COLS = [
-  {key:'well_name', label:'Well Name'},
-  {key:'test_date', label:'Date'},
-  {key:'test_time', label:'Time'},
-  {key:'surface_unit_api', label:'Surface Unit API'},
-  {key:'surface_unit_manufacturer', label:'Surface Unit Manufacturer'},
-  {key:'computed_stroke_length_in', label:'Stroke Length (in)'},
-  {key:'spm', label:'Strokes Per Minute (SPM)'},
-  {key:'peak_polished_rod_load_lb', label:'Peak Polished Rod Load (lb)'},
-  {key:'beam_loading_pct', label:'Beam Loading (%)'},
-  {key:'existing_max_torque_upstroke_inlb', label:'Existing Max Gearbox Torque. Upstroke (in-lb)'},
-  {key:'existing_max_torque_downstroke_inlb', label:'Existing Max Gearbox Torque. DownStroke (in-lb)'},
-  {key:'maximum_rod_loading_goodman_pct', label:'Rod Taper % Goodman'},
-  {key:'adjusted_fillage_pct', label:'Adjusted Fillage (%)'},
-  {key:'dyn_casing_pressure_kg', label:'DYN Casing Pressure (kilo (g))'},
-  {key:'dyn_tubing_pressure_kg', label:'DYN Tubing Pressure (kilo (g))'},
-  {key:'pip_dyn_kg', label:'PIP DYN (kilo (g))'},
-  {key:'pip_ll_kg', label:'PIP LL (kilo (g))'},
-  {key:'fluid_above_pump_m', label:'Fluid Above Pump (m)'},
-  {key:'gas_free_above_pump_m', label:'Gas Free Above Pump (m)'},
-  {key:'damping_factor_down', label:'Damping Factor Down Stroke'},
-  {key:'damping_factor_up', label:'Damping Factor Up Stroke'},
-  {key:'test_comments', label:'Test Comments'},
+  {key:'well_name', label:'Pozo', excelLabel:'Well Name'},
+  {key:'test_date', label:'Fecha', excelLabel:'Date'},
+  {key:'test_time', label:'Hora', excelLabel:'Time'},
+  {key:'surface_unit_api', label:'API Unidad Sup.', excelLabel:'Surface Unit API'},
+  {key:'surface_unit_manufacturer', label:'Fabricante Unidad', excelLabel:'Surface Unit Manufacturer'},
+  {key:'computed_stroke_length_in', label:'Carrera (in)', excelLabel:'Stroke Length (in)'},
+  {key:'spm', label:'GPM (SPM)', excelLabel:'Strokes Per Minute (SPM)'},
+  {key:'peak_polished_rod_load_lb', label:'Carga Máx. Vástago (lb)', excelLabel:'Peak Polished Rod Load (lb)'},
+  {key:'beam_loading_pct', label:'Carga Viga (%)', excelLabel:'Beam Loading (%)'},
+  {key:'existing_max_torque_upstroke_inlb', label:'Torque Máx. Subida (in-lb)', excelLabel:'Existing Max Gearbox Torque. Upstroke (in-lb)'},
+  {key:'existing_max_torque_downstroke_inlb', label:'Torque Máx. Bajada (in-lb)', excelLabel:'Existing Max Gearbox Torque. DownStroke (in-lb)'},
+  {key:'maximum_rod_loading_goodman_pct', label:'% Goodman', excelLabel:'Rod Taper % Goodman'},
+  {key:'adjusted_fillage_pct', label:'Llenado Ajust. (%)', excelLabel:'Adjusted Fillage (%)'},
+  {key:'dyn_casing_pressure_kg', label:'Presión Casing DYN (kg)', excelLabel:'DYN Casing Pressure (kilo (g))'},
+  {key:'dyn_tubing_pressure_kg', label:'Presión Tubing DYN (kg)', excelLabel:'DYN Tubing Pressure (kilo (g))'},
+  {key:'pip_dyn_kg', label:'PIP DYN (kg)', excelLabel:'PIP DYN (kilo (g))'},
+  {key:'pip_ll_kg', label:'PIP LL (kg)', excelLabel:'PIP LL (kilo (g))'},
+  {key:'fluid_above_pump_m', label:'Fluido s/ Bomba (m)', excelLabel:'Fluid Above Pump (m)'},
+  {key:'gas_free_above_pump_m', label:'Gas Libre s/ Bomba (m)', excelLabel:'Gas Free Above Pump (m)'},
+  {key:'damping_factor_down', label:'Factor Amort. Bajada', excelLabel:'Damping Factor Down Stroke'},
+  {key:'damping_factor_up', label:'Factor Amort. Subida', excelLabel:'Damping Factor Up Stroke'},
+  {key:'test_comments', label:'Comentarios', excelLabel:'Test Comments'},
 ];
 
 let currentRows = [];
@@ -255,7 +282,6 @@ async function onPreview(){
   currentDateLabel = fmtDate(date);
 
   try {
-    // 1) Get DYN tests for this date
     const {data: tests, error: e1} = await sb.from('tests')
       .select('test_id, well_id, test_date, test_time, test_comments, well_config_id')
       .eq('test_type','DYN')
@@ -268,7 +294,6 @@ async function onPreview(){
     const wellIds = [...new Set(tests.map(t=>t.well_id))];
     const configIds = [...new Set(tests.filter(t=>t.well_config_id).map(t=>t.well_config_id))];
 
-    // 2) Parallel queries
     showLoading('Cargando resultados y configuraciones...');
     const [dynRes, wellsRes, configRes, acuTestsRes] = await Promise.all([
       sb.from('dyn_results').select('*').in('test_id', testIds),
@@ -284,7 +309,6 @@ async function onPreview(){
     const wellMap = {}; (wellsRes.data||[]).forEach(w=>{ wellMap[w.well_id]=w; });
     const cfgMap = {}; (configRes.data||[]).forEach(c=>{ cfgMap[c.well_config_id]=c; });
 
-    // 3) ACU results
     const acuMap = {};
     if(acuTestsRes.data && acuTestsRes.data.length){
       const acuIds = acuTestsRes.data.map(a=>a.test_id);
@@ -295,7 +319,6 @@ async function onPreview(){
       }
     }
 
-    // 4) Build rows - only where SPM > 0
     currentRows = [];
     tests.forEach(t=>{
       const dr = dynMap[t.test_id];
@@ -337,7 +360,6 @@ async function onPreview(){
 
     if(!currentRows.length){ hideLoading(); showStatus('No hay Dinas (SPM>0) para '+fmtDate(date),true); return; }
 
-    // 5) Load cards
     showLoading('Buscando cartas ('+currentRows.length+' pozos)...');
     await loadCards();
 
@@ -356,8 +378,6 @@ async function onPreview(){
 // ─── CARDS ───
 async function loadCards(){
   cardImages = {};
-
-  // List all files in cartas bucket once
   const {data:files, error} = await sb.storage.from('cartas').list('',{limit:2000});
   if(error || !files) return;
 
@@ -384,28 +404,37 @@ function renderStats(){
   bar.hidden=false;
 }
 
+const ZOOM_SVG = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="#fff" stroke-width="1.3"/><line x1="9.5" y1="9.5" x2="12.5" y2="12.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><line x1="4" y1="6" x2="8" y2="6" stroke="#fff" stroke-width="1"/><line x1="6" y1="4" x2="6" y2="8" stroke="#fff" stroke-width="1"/></svg>';
+
 function renderTable(){
   document.getElementById('excelTitle').textContent='Resumen Dinamometría — '+currentDateLabel+' | VA&PE Eco Dinamometría Computarizada';
 
   let h='<table class="excel-table"><thead><tr>';
-  COLS.forEach(c=>{ h+='<th>'+c.label+'</th>'; });
-  h+='<th>CARD</th></tr></thead><tbody>';
+  COLS.forEach((c,ci)=>{
+    const cls = ci===0?'sticky-1':ci===1?'sticky-2':'';
+    h+='<th'+(cls?' class="'+cls+'"':'')+'>' + c.label + '</th>';
+  });
+  h+='<th>Carta</th></tr></thead><tbody>';
 
   currentRows.forEach((row,i)=>{
     h+='<tr>';
-    COLS.forEach(col=>{
+    COLS.forEach((col,ci)=>{
       const v=row[col.key];
-      if(col.key==='well_name') h+='<td><strong>'+(v||'')+'</strong></td>';
-      else if(col.key==='test_date') h+='<td>'+fmtDate(v)+'</td>';
+      const cls = ci===0?' class="sticky-1"':ci===1?' class="sticky-2"':'';
+      if(col.key==='well_name') h+='<td'+cls+'><strong>'+(v||'')+'</strong></td>';
+      else if(col.key==='test_date') h+='<td'+cls+'>'+fmtDate(v)+'</td>';
       else if(col.key==='test_time') h+='<td>'+fmtTime(v)+'</td>';
-      else if(col.key==='test_comments') h+='<td style="max-width:140px;overflow:hidden;text-overflow:ellipsis">'+(v||'')+'</td>';
+      else if(col.key==='test_comments') h+='<td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:normal;word-break:break-word">'+(v||'')+'</td>';
       else if(col.key==='surface_unit_api'||col.key==='surface_unit_manufacturer') h+='<td>'+(v||'—')+'</td>';
       else h+='<td>'+fmt(v,2)+'</td>';
     });
 
     const wn=row.well_name;
     if(cardImages[wn]){
-      h+='<td class="col-card"><img class="card-mini" src="'+cardImages[wn]+'" width="170" height="55" style="object-fit:contain" onerror="this.outerHTML=\'<div class=card-missing-btn onclick=openModal('+i+')>Sin carta</div>\'"></td>';
+      h+='<td class="col-card"><div class="card-cell">' +
+        '<img class="card-mini" src="'+cardImages[wn]+'" width="170" height="55" style="object-fit:contain" onerror="this.parentElement.outerHTML=\'<div class=card-missing-btn onclick=openModal('+i+')>Sin carta</div>\'">' +
+        '<button class="card-zoom-btn" onclick="openZoom(\''+encodeURIComponent(wn)+'\',\''+cardImages[wn].replace(/'/g,"\\'")+'\')">'+ZOOM_SVG+'</button>' +
+        '</div></td>';
     } else {
       h+='<td class="col-card missing"><div class="card-missing-btn" onclick="openModal('+i+')">'+
         '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#c8492c" stroke-width="1.5"/><line x1="7" y1="4" x2="7" y2="8" stroke="#c8492c" stroke-width="1.5" stroke-linecap="round"/><circle cx="7" cy="10.5" r=".8" fill="#c8492c"/></svg>'+
@@ -427,6 +456,15 @@ function renderTable(){
   document.getElementById('previewWrapper').hidden=false;
   document.getElementById('actionBar').hidden=false;
 }
+
+// ─── ZOOM ───
+function openZoom(wellEnc, src){
+  document.getElementById('zoomLabel').textContent = decodeURIComponent(wellEnc);
+  document.getElementById('zoomImg').src = src;
+  document.getElementById('zoomOverlay').hidden = false;
+}
+function closeZoom(){ document.getElementById('zoomOverlay').hidden = true; }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeZoom(); closeModal(); }});
 
 // ─── MODAL ───
 function openModal(idx){
@@ -479,13 +517,12 @@ async function downloadExcel(){
     properties: {defaultColWidth: 40.78}
   });
 
-  // Columns: all use defaultColWidth (40.78) except Comments and CARD
-  const cols = COLS.map(c=>({header:c.label, key:c.key}));
+  // Excel keeps original English headers per client requirement
+  const cols = COLS.map(c=>({header:c.excelLabel, key:c.key}));
   cols.push({header:'CARD', key:'_card', width:45.33});
   ws.columns = cols;
   ws.getColumn(22).width = 60.89;
 
-  // Header row
   const hdrRow = ws.getRow(1);
   hdrRow.height = 22.35;
   hdrRow.eachCell(cell=>{
@@ -495,7 +532,6 @@ async function downloadExcel(){
     cell.border = {top:{style:'thin'},bottom:{style:'thin'},left:{style:'thin'},right:{style:'thin'}};
   });
 
-  // Fetch card images and remove black background
   showLoading('Descargando cartas para Excel...');
   const imgBuffers = {};
   const fetchPromises = currentRows.map(async (row)=>{
@@ -537,7 +573,7 @@ async function downloadExcel(){
     });
 
     if(imgBuffers[row.well_name]){
-      const excelRow = i + 1; // 0-based row index for tl/br (row 0 = header)
+      const excelRow = i + 1;
       const imgId = wb.addImage({base64:imgBuffers[row.well_name], extension:'png'});
       ws.addImage(imgId,{
         tl:{col:22, row:excelRow, nativeCol:22, nativeRow:excelRow, nativeColOff:48641, nativeRowOff:51900},
